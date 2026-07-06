@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Nitro auto-detects the Vercel builder via the VERCEL env var, but pin the
+  // preset explicitly so the build is deterministic outside that environment too
+  // (e.g. `vercel build` locally, or CI that doesn't forward the env var).
+  nitro: {
+    preset: "vercel",
+  },
 });
